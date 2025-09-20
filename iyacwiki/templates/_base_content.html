@@ -1,0 +1,118 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<div id="banner"
+    class="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
+    <div class="absolute left-[max(-7rem,calc(50%-52rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+        aria-hidden="true">
+        <div class="aspect-[577/310] w-[36.0625rem] bg-gradient-to-r from-[#ff80b5] to-[#9089fc] opacity-30"
+            style="clip-path: polygon(74.8% 41.9%, 97.2% 73.2%, 100% 34.9%, 92.5% 0.4%, 87.5% 0%, 75% 28.6%, 58.5% 54.6%, 50.1% 56.8%, 46.9% 44%, 48.3% 17.4%, 24.7% 53.9%, 0% 27.9%, 11.9% 74.2%, 24.9% 54.1%, 68.6% 100%, 74.8% 41.9%)">
+        </div>
+    </div>
+    <div class="absolute left-[max(45rem,calc(50%+8rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+        aria-hidden="true">
+        <div class="aspect-[577/310] w-[36.0625rem] bg-gradient-to-r from-[#ff80b5] to-[#9089fc] opacity-30"
+            style="clip-path: polygon(74.8% 41.9%, 97.2% 73.2%, 100% 34.9%, 92.5% 0.4%, 87.5% 0%, 75% 28.6%, 58.5% 54.6%, 50.1% 56.8%, 46.9% 44%, 48.3% 17.4%, 24.7% 53.9%, 0% 27.9%, 11.9% 74.2%, 24.9% 54.1%, 68.6% 100%, 74.8% 41.9%)">
+        </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p class="text-sm leading-6 text-gray-900">
+            <strong class="font-semibold">안전한 약관리</strong>는 아이약과 함께하세요
+        </p>
+        <a id="store-link" target="_blank"
+            class="flex-none rounded-full bg-gray-900 px-3.5 py-1 text-sm font-semibold text-white shadow-sm hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900">
+            앱스토어 바로가기 <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="flex flex-1 justify-end sm:self-center self-start">
+        <button data-dismiss-target="#banner" type="button"
+            class="-m-3 sm:p-3 px-3 pt-4 focus-visible:outline-offset-[-4px]">
+            <span class="sr-only" id="delete_button">Dismiss</span>
+            <svg class="h-5 w-5 text-gray-900" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                    d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+            </svg>
+        </button>
+    </div>
+</div>
+<div class="h-full">
+    <nav class="bg-white border-b border-gray-200">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="{% url 'index' %}" class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <img class="h-12 w-12"
+                            src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/09/56/86/0956865a-65c8-8401-4d7d-77e6a212549a/productionAppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/230x0w.webp"
+                            alt="iYac">
+                    </div>
+                </a>
+                <div class="flex items-center">
+                    <form method="get" action="{% url 'search' %}" class="max-w-md mx-auto">
+                        <label for="default-search"
+                            class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none ml-1">
+                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                </svg>
+                            </div>
+                            {{ form.query }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-full pb-4">
+        {% block main %}
+        {% endblock main %}
+    </main>
+
+    <footer class="relative max-w-7xl mx-auto px-4 py-2 sm:px-6 lg:px-8 md:text-sm">
+        <div class="bg-white rounded-3xl shadow-lg ring-1 ring-gray-900/5 px-6 py-2 lg:py-4 mb-4">
+            <div class="w-full mx-auto max-w-screen-xl md:flex md:items-center md:justify-between">
+                <span class="text-sm text-gray-500 sm:text-center font-normal">© {{ current_year }} <a href="https://hdmedi.co.kr/"
+                        class="hover:underline">HDMedi. Co.,Ltd.</a> All Rights Reserved.
+                </span>
+                <ul class="flex flex-wrap items-center mt-3 text-sm font-sm font-light text-gray-500 sm:mt-0">
+                    <li>
+                        <a href="https://hdmedi.co.kr/ko/company-info-list?localeLang=ko"
+                            class="hover:underline me-4 md:me-6">About</a>
+                    </li>
+                    <li>
+                        <a href="https://blog.naver.com/iyac_official"
+                            class="hover:underline me-4 md:me-6">Blog</a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/iyac_official"
+                            class="hover:underline me-4 md:me-6">Instagram</a>
+                    </li>
+                    <li>
+                        <a href="mailto:hdmedi@hdmedi.co.kr" class="hover:underline">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<div class="hidden">
+    <span class="bg-red-50 text-red-600 ring-red-600/75"></span>
+    <span class="bg-orange-50 text-orange-600 ring-orange-600/75"></span>
+    <span class="bg-amber-50 text-amber-600 ring-amber-600/75"></span>
+    <span class="bg-lime-50 text-lime-600 ring-lime-600/75"></span>
+    <span class="bg-green-50 text-green-600 ring-green-600/75"></span>
+    <span class="bg-teal-50 text-teal-600 ring-teal-600/75"></span>
+    <span class="bg-sky-50 text-sky-600 ring-sky-600/75"></span>
+    <span class="bg-blue-50 text-blue-600 ring-blue-600/75"></span>
+    <span class="bg-indigo-50 text-indigo-600 ring-indigo-600/75"></span>
+    <span class="bg-purple-50 text-purple-600 ring-purple-600/75"></span>
+    <span class="bg-fuchsia-50 text-fuchsia-600 ring-fuchsia-600/75"></span>
+    <span class="bg-pink-50 text-pink-600 ring-pink-600/75"></span>
+    <span class="bg-rose-50 text-rose-600 ring-rose-600/75"></span>
+</div>
+
+{% endblock content %}

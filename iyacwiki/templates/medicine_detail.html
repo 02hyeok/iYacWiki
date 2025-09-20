@@ -1,0 +1,678 @@
+{% extends "_base_content.html" %}
+{% block main %}
+
+    <div class="mx-auto max-w-7xl px-2 py-2 sm:px-6 lg:px-8">
+        <div class="relative isolate overflow-hidden bg-white px-2 py-6 sm:py-8 lg:overflow-visible lg:px-0">
+            <div
+                class="mx-auto grid max-w-2xl grid-cols-1 gap-x-4 gap-y-8 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start">
+                <div
+                    class="flex justify-center lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:overflow-hidden lg:px-2 lg:pt-0 lg:pb-8">
+                    <div
+                        class="w-full max-w-none overflow-hidden rounded-3xl bg-white text-sm leading-6 shadow-lg ring-1 ring-gray-900/5">
+                        <h1 class="hidden">{{ medicine.item_name }}</h1>
+                        <div>
+                            <img class="w-full max-h-52 object-cover"
+                                src="https://img.freepik.com/free-photo/top-view-wooden-spoon-filled-with-pills-and-notepad_23-2148439010.jpg"
+                                alt="">
+                        </div>
+                        <div class="py-4 px-2 sm:px-4">
+                            <div>
+                                <div class="px-4">
+                                    <h3 class="text-base font-semibold leading-7 text-gray-900 whitespace-normal break-words">
+                                        {{ medicine.item_name }}</h3>
+                                    <p class="max-w-2xl text-sm leading-6 text-gray-500">
+                                        {{ medicine.item_eng_name|default:'' }}</p>
+                                </div>
+                                <div class="mt-4 border-t border-gray-100">
+                                    <dl class="divide-y divide-gray-100">
+                                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-4">
+                                            <dt class="text-sm font-semibold leading-6 text-gray-900">업체명</dt>
+                                            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                                {{ medicine.entp_name }}</dd>
+                                        </div>
+                                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-4">
+                                            <dt class="text-sm font-semibold leading-6 text-gray-900">전문/일반의약품</dt>
+                                            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                                {{ medicine.spclty_pblc }}</dd>
+                                        </div>
+                                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-4">
+                                            <dt class="text-sm font-semibold leading-6 text-gray-900">주성분</dt>
+                                            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                                {% for ingredient in ingredients %}
+                                                <span
+                                                    class="inline-flex items-center rounded-md bg-{{ ingredient.color_class }}-50 px-2 py-1 mb-1 text-xs font-medium text-{{ ingredient.color_class }}-600 ring-1 ring-inset ring-{{ ingredient.color_class }}-600/75">
+                                                    {{ ingredient.name }}
+                                                </span>
+                                                {% endfor %}
+                                            </dd>
+                                        </div>
+                                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-4">
+                                            <dt class="text-sm font-semibold leading-6 text-gray-900">저장방법</dt>
+                                            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                                {{ detail_info.storage_method|default:"" }}</dd>
+                                        </div>
+
+                                        {% if detail_info.insert_file %}
+                                        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-4">
+                                            <dt class="text-sm font-semibold leading-6 text-gray-900">참고문서</dt>
+                                            <dd class="mt-2 text-sm text-gray-900 sm:col-span-2 sm:mt-0">
+                                                <ul role="list"
+                                                    class="divide-y divide-gray-100 rounded-md border border-gray-200">
+                                                    <li
+                                                        class="flex items-center justify-between py-4 pl-4 pr-5 text-sm leading-6">
+                                                        <div class="flex w-0 flex-1 items-center">
+                                                            <svg class="h-5 w-5 flex-shrink-0 text-gray-400"
+                                                                viewBox="0 0 20 20" fill="currentColor"
+                                                                aria-hidden="true">
+                                                                <path fill-rule="evenodd"
+                                                                    d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z"
+                                                                    clip-rule="evenodd" />
+                                                            </svg>
+                                                            <div class="ml-4 flex min-w-0 flex-1 gap-2">
+                                                                <span class="truncate font-medium">의약품 첨부문서</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="ml-4 flex-shrink-0">
+                                                            <a href="{{ detail_info.insert_file }}"
+                                                                class="font-medium text-indigo-600 hover:text-indigo-500"
+                                                                target="_blank">바로가기</a> </div>
+                                                    </li>
+                                                </ul>
+                                            </dd>
+                                        </div>
+                                        {% endif %}
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50">
+                            {% if file_exists %}
+                            <button 
+                                id="openModalButton"
+                                class="flex items-center justify-center gap-x-2.5 p-5 font-semibold text-gray-900 hover:bg-gray-100">
+                                <svg class="h-5 w-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                        d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                복약지도영상
+                            </button>
+                            {% else %}
+                            <button 
+                                class="flex items-center justify-center gap-x-2.5 p-5 font-semibold text-gray-400 cursor-not-allowed rounded">
+                                <svg class="h-5 w-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                        d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                복약지도영상
+                            </button>
+                            {% endif %}
+
+                            <div id="modal" class="hidden fixed inset-0 z-10 bg-gray-800 bg-opacity-75 flex items-center justify-center">
+                                <div class="bg-white rounded-xl shadow-lg max-w-4xl mx-4 w-4/5">
+                                    <div class="flex justify-between items-center p-4 border-b border-gray-200">
+                                        <h3 class="text-lg font-semibold text-gray-900" id="modal-title">복약지도영상</h3>
+                                        <button id="closeModalButton" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="aspect-video">
+                                            <video id="videoPlayer" class="w-full h-auto rounded-lg" controls autoplay>
+                                                <source src="/static/videos/{{ medicine.item_seq }}.mp4" type="video/mp4">
+                                                Your browser does not support the video tag.
+                                            </video>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq={{ medicine.item_seq }}"
+                                target="_blank"
+                                class="flex items-center justify-center gap-x-2.5 p-5 font-semibold text-gray-900 hover:bg-gray-100">
+                                <svg class="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400" viewBox="0 0 20 20"
+                                    fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M12.232 4.232a2.5 2.5 0 013.536 3.536l-1.225 1.224a.75.75 0 001.061 1.06l1.224-1.224a4 4 0 00-5.656-5.656l-3 3a4 4 0 00.225 5.865.75.75 0 00.977-1.138 2.5 2.5 0 01-.142-3.667l3-3z" />
+                                    <path
+                                        d="M11.603 7.963a.75.75 0 00-.977 1.138 2.5 2.5 0 01.142 3.667l-3 3a2.5 2.5 0 01-3.536-3.536l1.225-1.224a.75.75 0 00-1.061-1.06l-1.224 1.224a4 4 0 105.656 5.656l3-3a4 4 0 00-.225-5.865z" />
+                                </svg>
+                                식약처 허가정보
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if easy_info %}
+                <div
+                    class="lg:col-start-2 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-1 lg:gap-x-8 lg:px-0">
+                    <div class="lg:max-w-full">
+                        <div
+                            class="text-justify max-w-2xl rounded-3xl ring-1 ring-gray-200 sm:mt-0 lg:mx-0 lg:flex lg:max-w-none">
+                            <div class="p-8 sm:p-10 lg:flex-auto">
+                                <h3 class="text-2xl font-bold tracking-tight text-gray-900">e약은요</h3>
+                                <p class="mt-2 leading-7 text-gray-500 text-sm">"e약은요"는 일반소비자 눈높이에 맞춘 이해하기 쉬운 의약품 정보 제공을 위해 마련된 일반의약품 개요정보입니다.</p>
+                                {% if efcyqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어디에 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in efcyqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if usemethodqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in usemethodqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if atpnWarnQesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약을 사용하기 전에 알아야 할 내용이 있나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in atpnWarnQesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if atpnqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in atpnqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if intrcqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4 flex-wrap">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약을 사용하는 동안 주의해야할 약 혹은 음식이 있나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in intrcqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if seqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떤 이상반응이 나타날 수 있나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in seqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                {% if depositmethodqesitm_easy_info %}
+                                <div>
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 보관해야 하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="mt-3 grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        {% for line in depositmethodqesitm_easy_info %}
+                                        <li class="flex gap-x-3">
+                                            <svg class="h-6 w-5 flex-none text-indigo-600" viewBox="0 0 20 20"
+                                                fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd"
+                                                    d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            {{ line }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% elif summary_info %}
+                <div
+                    class="lg:col-start-2 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-1 lg:gap-x-8 lg:px-0">
+                    <div class="lg:max-w-full">
+                        <div
+                            class="text-justify max-w-2xl rounded-3xl ring-1 ring-gray-200 sm:mt-0 lg:mx-0 lg:flex lg:max-w-none">
+                            <div class="p-8 sm:p-10 lg:flex-auto">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-2xl font-bold tracking-tight text-gray-900">아이약 AI약사의 요약</h3>
+                                    <button id="dropdownDefault" data-dropdown-toggle="dropdown"
+                                        class="text-black ring-1 ring-gray-200 hover:bg-primary-800 focus:outline-none focus:ring-blue-300 
+                                        font-medium rounded-xl sm:rounded-2xl text-sm px-2 py-1 sm:px-3.5 sm:py-2 text-center inline-flex items-center" type="button">
+                                        <span id="dropdownDefaultText">공통</span>
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 sm:ml-2" aria-hidden="true" fill="none" 
+                                            stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    <div id="dropdown" class="z-10 hidden w-24 sm:w-32 p-3 bg-white rounded-lg shadow">
+                                        <ul class="space-y-2 text-sm" aria-labelledby="dropdownDefault">
+                                            <li class="flex items-center">
+                                                <input id="all-summary" type="radio" name="status" data-target="all-content" value="공통" checked
+                                                    class="peer/all-summary w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 focus:ring-2" />
+                                                <label for="all-summary" class="ml-2 text-sm font-normal text-gray-900 dark:text-gray-100">
+                                                    공통
+                                                </label>
+                                            </li>
+                                            <li class="flex items-center">
+                                                <input id="old-summary" type="radio" name="status" data-target="old-content" value="노인"
+                                                    class="peer/old-summary w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 focus:ring-2" />
+                                                <label for="old-summary" class="ml-2 text-sm font-normal text-gray-900 dark:text-gray-100">
+                                                    노인
+                                                </label>
+                                            </li>
+                                            <li class="flex items-center">
+                                                <input id="young-summary" type="radio" name="status" data-target="young-content" value="소아"
+                                                    class="peer/young-summary w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 focus:ring-2" />
+                                                <label for="young-summary" class="ml-2 text-sm font-normal text-gray-900 dark:text-gray-100">
+                                                    소아
+                                                </label>
+                                            </li>
+                                            <li class="flex items-center">
+                                                <input id="pregnant-summary" type="radio" name="status" data-target="pregnant-content" value="임산부"
+                                                    class="peer/pregnant-summary w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 focus:ring-2" />
+                                                <label for="pregnant-summary" class="ml-2 text-sm font-normal text-gray-900 dark:text-gray-100">
+                                                    임산부
+                                                </label>
+                                            </li>
+                                            <li class="flex items-center">
+                                                <input id="disease-summary" type="radio" name="status" data-target="disease-content" value="질환등"
+                                                    class="peer/disease-summary w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 focus:ring-2" />
+                                                <label for="disease-summary" class="ml-2 text-sm font-normal text-gray-900 dark:text-gray-100">
+                                                    질환등
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="mt-2 leading-7 text-gray-500 text-sm">의약품에 관한 내용을 
+                                    <span class="font-base font-semibold">공통, 노인, 소아, 임산부, 질환등</span>의 
+                                    다섯 가지 기준으로 요약하였으며 자세한 사항은 현 화면의 상세 정보를 참고하시기 바랍니다.</p>
+                                <div id="all-content" class="content-section">
+                                    {% if summary_info.ud_all %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.ud_all|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                    {% if summary_info.nb_all %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.nb_all|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                                <div id="old-content" class="content-section hidden">
+                                    {% if summary_info.ud_old %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.ud_old|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                    {% if summary_info.nb_old %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.nb_old|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                                <div id="young-content" class="content-section hidden">
+                                    {% if summary_info.ud_young %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.ud_young|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                    {% if summary_info.nb_young %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.nb_young|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                                <div id="pregnant-content" class="content-section hidden">
+                                    {% if summary_info.ud_pregnant %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.ud_pregnant|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                    {% if summary_info.nb_pregnant %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.nb_pregnant|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                                <div id="disease-content" class="content-section hidden">
+                                    {% if summary_info.ud_disease %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약은 어떻게 사용하나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.ud_disease|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                    {% if summary_info.nb_disease %}
+                                    <div class="mt-4 flex items-center gap-x-4">
+                                        <h4
+                                            class="break-words whitespace-normal text-sm font-semibold leading-6 text-indigo-600">
+                                            이 약의 주의사항은 어떻게 되나요?</h4>
+                                        <div class="h-px flex-auto bg-gray-100"></div>
+                                    </div>
+                                    <ul role="list"
+                                        class="grid grid-cols-1 gap-2 text-sm leading-6 text-gray-600">
+                                        <li class="flex gap-x-3 pt-2">
+                                            <div>
+                                                {{ summary_info.nb_disease|safe }}
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div
+                    class="lg:col-start-2 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-1 lg:gap-x-8 lg:px-0">
+                    <div class="lg:max-w-full">
+                        <div
+                            class="text-justify max-w-2xl rounded-3xl ring-1 ring-gray-200 sm:mt-0 lg:mx-0 lg:flex lg:max-w-none">
+                            <div class="p-8 sm:p-10 lg:flex-auto">
+                                <h3 class="text-2xl font-bold tracking-tight text-gray-900">아이약 AI약사의 요약</h3>
+                                <p class="mt-2 leading-7 text-gray-500 text-sm whitespace-pre-line">요약 정보가 존재하지 않습니다. 현 화면의 상세 정보를 참고하시기 바랍니다.
+                                    사유: <span class="underline">{{ cancel_date }}</span> 부로 <span class="text-red-600 font-semibold">{{ medicine.cancel_name }}</span>된 의약품
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                <div
+                    class="text-justify lg:col-start-2 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-1 lg:gap-x-8 lg:px-0 self-start">
+                    <div class="mb-4 border-b border-gray-200">
+                        <ul class="flex flex-wrap -mb-px text-sm font-medium text-center text-gray-500 "
+                            id="default-tab" data-tabs-toggle="#default-tab-content" role="tablist">
+                            <li class="me-2" role="presentation">
+                                <button
+                                    class="inline-flex items-center justify-center py-3 px-1 sm:p-4 border-b-2 rounded-t-lg active group"
+                                    id="all-tab" data-tabs-target="#all" type="button" role="tab"
+                                    aria-controls="all" aria-selected="false">
+                                    <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                            d="M9 8h10M9 12h10M9 16h10M4.99 8H5m-.02 4h.01m0 4H5" />
+                                    </svg>전체
+                                </button>
+                            </li>
+                            <li class="me-2" role="presentation">
+                                <button
+                                    class="inline-flex items-center justify-center py-3 px-1 sm:p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group"
+                                    id="effect-tab" data-tabs-target="#effect" type="button" role="tab"
+                                    aria-controls="effect" aria-selected="false">
+                                    <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M15 4h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3m0 3h6m-3 5h3m-6 0h.01M12 16h3m-6 0h.01M10 3v4h4V3h-4Z" />
+                                    </svg>효능·효과
+                                </button>
+                            </li>
+                            <li class="me-2" role="presentation">
+                                <button
+                                    class="inline-flex items-center justify-center py-3 px-1 sm:p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group"
+                                    id="dose-tab" data-tabs-target="#dose" type="button" role="tab"
+                                    aria-controls="dose" aria-selected="false">
+                                    <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M9 7H7m2 3H7m2 3H7m4 2v2m3-2v2m3-2v2M4 5v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-9a1 1 0 0 1-1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1Z" />
+                                    </svg>용법·용량
+                                </button>
+                            </li>
+                            <li role="presentation">
+                                <button
+                                    class="inline-flex items-center justify-center py-3 px-1 sm:p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 group"
+                                    id="warning-tab" data-tabs-target="#warning" type="button" role="tab"
+                                    aria-controls="warning" aria-selected="false">
+                                    <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                        d="m6 6 12 12m3-6a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>주의사항
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="default-tab-content" class="min-h-96">
+                        <div class="hidden px-8 sm:px-10 py-6 rounded-3xl bg-gray-50" id="all" role="tabpanel"
+                            aria-labelledby="all-tab">
+                            <div class="divide-y divide-dashed">
+                                <div>
+                                    <strong class="font-base text-gray-700">효능·효과</strong>
+                                    <div class="pt-2">
+                                        {{ detail_info.ee_doc_data|safe }}
+                                    </div>
+                                </div>
+                                <div class="mt-5 pt-5">
+                                    <strong class="font-base text-gray-700">용법·용량</strong>
+                                    <div class="pt-2">
+                                        {{ detail_info.ud_doc_data|safe }}
+                                    </div>
+                                </div>
+                                <div class="mt-5 pt-5">
+                                    <strong class="font-base text-gray-700">주의사항</strong>
+                                    <div class="pt-2">
+                                        {{ detail_info.nb_doc_data|safe }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden px-8 sm:px-10 py-6 rounded-3xl bg-gray-50" id="effect" role="tabpanel"
+                            aria-labelledby="effect-tab">
+                            {{ detail_info.ee_doc_data|safe }}
+                        </div>
+                        <div class="hidden px-8 sm:px-10 py-6 rounded-3xl bg-gray-50" id="dose" role="tabpanel"
+                            aria-labelledby="dose-tab">
+                            {{ detail_info.ud_doc_data|safe }}
+                        </div>
+                        <div class="hidden px-8 sm:px-10 py-6 rounded-3xl bg-gray-50" id="warning" role="tabpanel"
+                            aria-labelledby="warning-tab">
+                            {{ detail_info.nb_doc_data|safe }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock main %}
